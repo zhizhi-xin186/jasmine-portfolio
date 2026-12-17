@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>内页背景配色参考</title>
+  <style>
+    :root {
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "SimSun", serif;
+      --font-mono: "SFMono-Regular", "Cascadia Mono", "Consolas", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 48px 24px 80px;
+      background: #f2f1ee;
+      color: #1f2621;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .shell {
+      width: min(100%, 1180px);
+      margin-inline: auto;
+    }
+
+    .page-head {
+      max-width: 42em;
+      margin-bottom: 40px;
+    }
+
+    .page-head p {
+      margin: 0;
+    }
+
+    .page-head .kicker {
+      color: #5e6a61;
+      font-size: 12px;
+    }
+
+    h1 {
+      margin: 8px 0 0;
+      font-family: var(--font-serif);
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 600;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    .page-head .note {
+      margin-top: 16px;
+      color: #5e6a61;
+      line-height: 1.8;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .palette {
+      overflow: hidden;
+      border: 1px solid #d8d5cf;
+      border-radius: 4px;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .palette-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .palette-name {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .palette-letter {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .palette-name h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .palette-code {
+      flex: 0 0 auto;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+
+    .preview {
+      padding: 26px 20px 20px;
+      background: var(--paper);
+    }
+
+    .preview-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .preview-nav strong {
+      color: var(--ink);
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .preview-kicker {
+      margin: 26px 0 0;
+      color: var(--accent);
+      font-size: 11px;
+    }
+
+    .preview h3 {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .preview-row {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr) auto;
+      gap: 12px;
+      align-items: start;
+      margin-top: 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .preview-no {
+      color: var(--accent-deep, var(--accent));
+      font-family: var(--font-serif);
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .preview-meta {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+    }
+
+    .preview-title {
+      display: block;
+      margin-top: 3px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .preview-summary {
+      margin: 6px 0 0;
+      color: var(--ink);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .preview-arrow {
+      color: var(--accent);
+      font-size: 18px;
+    }
+
+    .preview-foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 10px;
+    }
+
+    .swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .swatch i {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--color);
+    }
+
+    .palette-note {
+      margin: 0;
+      padding: 0 20px 18px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding: 28px 16px 48px;
+      }
+
+      .palette-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .preview h3 {
+        font-size: 28px;
+      }
+
+      .palette-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="page-head">
+      <p class="kicker">配色参考</p>
+      <h1>内页背景，怎么亮一点。</h1>
+      <p class="note">首页梨花图不变；这里比较「了解我」、项目索引和项目页的纸色、文字色、强调色。当前底色偏暖纸，A–E 是更亮的方向，F 是深色对照。</p>
+    </header>
+
+    <div class="palette-grid">
+      <section class="palette" style="--paper:#f6f1e8;--surface:#fffdf8;--ink:#1f2621;--muted:#5e6a61;--accent:#5f7566;--line:#d9cebc;--color:#f6f1e8;">
+        <div class="palette-head">
+          <div class="palette-name"><span class="palette-letter">CURRENT</span><h2>暖纸</h2></div>
+          <span class="palette-code">#f6f1e8</span>
+        </div>
+        <div class="preview">
+          <div class="preview-nav"><strong>辛佳莹</strong><span>了解我 / 项目索引</span></div>
+          <p class="preview-kicker">项目索引</p>
+          <h3>工作档案</h3>
+          <div class="preview-row">
+            <span class="preview-no">04</span>
+            <div><span class="preview-meta">数据与洞察 · 2025.11—2026.02</span><span class="preview-title">无限暖暖社媒分析</span><p class="preview-summary">围绕《无限暖暖》海外社媒互动数据，做采集、清洗、情感分析与看板。</p></div>
+            <span class="preview-arrow">→</span>
+          </div>
+          <div class="preview-foot"><span>第 1 / 2 页</span><span>← 上一页 · 下一页 →</span></div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="--color:#f6f1e8"></i>底 #f6f1e8</span>
+          <span class="swatch"><i style="--color:#1f2621"></i>字 #1f2621</span>
+          <span class="swatch"><i style="--color:#5f7566"></i>强调 #5f7566</span>
+        </div>
+        <p class="palette-note">当前版本：偏暖、偏纸，安静但整体容易显灰。</p>
+      </section>
+
+      <section class="palette" style="--paper:#f8f9f6;--surface:#ffffff;--ink:#1c2620;--muted:#5c6960;--accent:#4f6b5c;--line:#d7ded8;--color:#f8f9f6;">
+        <div class="palette-head">
+          <div class="palette-name"><span class="palette-letter">A</span><h2>月光白</h2></div>
+          <span class="palette-code">#f8f9f6</span>
+        </div>
+        <div class="preview">
+          <div class="preview-nav"><strong>辛佳莹</strong><span>了解我 / 项目索引</span></div>
+          <p class="preview-kicker">项目索引</p>
+          <h3>工作档案</h3>
+          <div class="preview-row">
+            <span class="preview-no">04</span>
+            <div><span class="preview-meta">数据与洞察 · 2025.11—2026.02</span><span class="preview-title">无限暖暖社媒分析</span><p class="preview-summary">围绕《无限暖暖》海外社媒互动数据，做采集、清洗、情感分析与看板。</p></div>
+            <span class="preview-arrow">→</span>
+          </div>
+          <div class="preview-foot"><span>第 1 / 2 页</span><span>← 上一页 · 下一页 →</span></div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="--color:#f8f9f6"></i>底 #f8f9f6</span>
+          <span class="swatch"><i style="--color:#1c2620"></i>字 #1c2620</span>
+          <span class="swatch"><i style="--color:#4f6b5c"></i>强调 #4f6b5c</span>
+        </div>
+        <p class="palette-note">把纸色提亮成带一点绿的冷白，整体更通透，和梨花图的蓝绿底色更齐。</p>
+      </section>
+
+      <section class="palette" style="--paper:#fbf5e9;--surface:#fffdf8;--ink:#2a231b;--muted:#6c6254;--accent:#8b5f3f;--line:#e4d5bf;--color:#fbf5e9;">
+        <div class="palette-head">
+          <div class="palette-name"><span class="palette-letter">B</span><h2>燕麦奶白</h2></div>
+          <span class="palette-code">#fbf5e9</span>
+        </div>
+        <div class="preview">
+          <div class="preview-nav"><strong>辛佳莹</strong><span>了解我 / 项目索引</span></div>
+          <p class="preview-kicker">项目索引</p>
+          <h3>工作档案</h3>
+          <div class="preview-row">
+            <span class="preview-no">04</span>
+            <div><span class="preview-meta">数据与洞察 · 2025.11—2026.02</span><span class="preview-title">无限暖暖社媒分析</span><p class="preview-summary">围绕《无限暖暖》海外社媒互动数据，做采集、清洗、情感分析与看板。</p></div>
+            <span class="preview-arrow">→</span>
+          </div>
+          <div class="preview-foot"><span>第 1 / 2 页</span><span>← 上一页 · 下一页 →</span></div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="--color:#fbf5e9"></i>底 #fbf5e9</span>
+          <span class="swatch"><i style="--color:#2a231b"></i>字 #2a231b</span>
+          <span class="swatch"><i style="--color:#8b5f3f"></i>强调 #8b5f3f</span>
+        </div>
+        <p class="palette-note">保留暖感但把底提亮，比当前更干净；适合希望个人主页柔和、好接近。</p>
+      </section>
+
+      <section class="palette" style="--paper:#eef3ec;--surface:#fbfdf9;--ink:#1e2922;--muted:#596b5f;--accent:#456b57;--line:#c9d8ca;--color:#eef3ec;">
+        <div class="palette-head">
+          <div class="palette-name"><span class="palette-letter">C</span><h2>鼠尾草</h2></div>
+          <span class="palette-code">#eef3ec</span>
+        </div>
+        <div class="preview">
+          <div class="preview-nav"><strong>辛佳莹</strong><span>了解我 / 项目索引</span></div>
+          <p class="preview-kicker">项目索引</p>
+          <h3>工作档案</h3>
+          <div class="preview-row">
+            <span class="preview-no">04</span>
+            <div><span class="preview-meta">数据与洞察 · 2025.11—2026.02</span><span class="preview-title">无限暖暖社媒分析</span><p class="preview-summary">围绕《无限暖暖》海外社媒互动数据，做采集、清洗、情感分析与看板。</p></div>
+            <span class="preview-arrow">→</span>
+          </div>
+          <div class="preview-foot"><span>第 1 / 2 页</span><span>← 上一页 · 下一页 →</span></div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="--color:#eef3ec"></i>底 #eef3ec</span>
+          <span class="swatch"><i style="--color:#1e2922"></i>字 #1e2922</span>
+          <span class="swatch"><i style="--color:#456b57"></i>强调 #456b57</span>
+        </div>
+        <p class="palette-note">整体偏绿，和梨花图里的新叶呼应；比纯纸色更多一点“植物感”。</p>
+      </section>
+
+      <section class="palette" style="--paper:#eff4f7;--surface:#ffffff;--ink:#1b2830;--muted:#566b77;--accent:#4a6d81;--line:#cfdce4;--color:#eff4f7;">
+        <div class="palette-head">
+          <div class="palette-name"><span class="palette-letter">D</span><h2>雾蓝</h2></div>
+          <span class="palette-code">#eff4f7</span>
+        </div>
+        <div class="preview">
+          <div class="preview-nav"><strong>辛佳莹</strong><span>了解我 / 项目索引</span></div>
+          <p class="preview-kicker">项目索引</p>
+          <h3>工作档案</h3>
+          <div class="preview-row">
+            <span class="preview-no">04</span>
+            <div><span class="preview-meta">数据与洞察 · 2025.11—2026.02</span><span class="preview-title">无限暖暖社媒分析</span><p class="preview-summary">围绕《无限暖暖》海外社媒互动数据，做采集、清洗、情感分析与看板。</p></div>
+            <span class="preview-arrow">→</span>
+          </div>
+          <div class="preview-foot"><span>第 1 / 2 页</span><span>← 上一页 · 下一页 →</span></div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="--color:#eff4f7"></i>底 #eff4f7</span>
+          <span class="swatch"><i style="--color:#1b2830"></i>字 #1b2830</span>
+          <span class="swatch"><i style="--color:#4a6d81"></i>强调 #4a6d81</span>
+        </div>
+        <p class="palette-note">偏冷、偏理性，更像数据 / AI 工作者的档案；和首页花色对比更强。</p>
+      </section>
+
+      <section class="palette" style="--paper:#fbf2ee;--surface:#fffaf8;--ink:#2b2422;--muted:#70615e;--accent:#8a5f5c;--line:#e7d4d0;--color:#fbf2ee;">
+        <div class="palette-head">
+          <div class="palette-name"><span class="palette-letter">E</span><h2>杏粉</h2></div>
+          <span class="palette-code">#fbf2ee</span>
+        </div>
+        <div class="preview">
+          <div class="preview-nav"><strong>辛佳莹</strong><span>了解我 / 项目索引</span></div>
+          <p class="preview-kicker">项目索引</p>
+          <h3>工作档案</h3>
+          <div class="preview-row">
+            <span class="preview-no">04</span>
+            <div><span class="preview-meta">数据与洞察 · 2025.11—2026.02</span><span class="preview-title">无限暖暖社媒分析</span><p class="preview-summary">围绕《无限暖暖》海外社媒互动数据，做采集、清洗、情感分析与看板。</p></div>
+            <span class="preview-arrow">→</span>
+          </div>
+          <div class="preview-foot"><span>第 1 / 2 页</span><span>← 上一页 · 下一页 →</span></div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="--color:#fbf2ee"></i>底 #fbf2ee</span>
+          <span class="swatch"><i style="--color:#2b2422"></i>字 #2b2422</span>
+          <span class="swatch"><i style="--color:#8a5f5c"></i>强调 #8a5f5c</span>
+        </div>
+        <p class="palette-note">偏暖粉，和梨花 / 名字的气质最近；但会比 A、D 更像“个人主页”，少数派。</p>
+      </section>
+
+      <section class="palette" style="--paper:#16241f;--surface:#1d2d25;--ink:#f3eee4;--muted:#b6c3b8;--accent:#a6c2aa;--line:#33473a;--color:#16241f;">
+        <div class="palette-head">
+          <div class="palette-name"><span class="palette-letter">F</span><h2>墨绿</h2></div>
+          <span class="palette-code">#16241f</span>
+        </div>
+        <div class="preview">
+          <div class="preview-nav"><strong>辛佳莹</strong><span>了解我 / 项目索引</span></div>
+          <p class="preview-kicker">项目索引</p>
+          <h3>工作档案</h3>
+          <div class="preview-row">
+            <span class="preview-no">04</span>
+            <div><span class="preview-meta">数据与洞察 · 2025.11—2026.02</span><span class="preview-title">无限暖暖社媒分析</span><p class="preview-summary">围绕《无限暖暖》海外社媒互动数据，做采集、清洗、情感分析与看板。</p></div>
+            <span class="preview-arrow">→</span>
+          </div>
+          <div class="preview-foot"><span>第 1 / 2 页</span><span>← 上一页 · 下一页 →</span></div>
+        </div>
+        <div class="swatches">
+          <span class="swatch"><i style="--color:#16241f"></i>底 #16241f</span>
+          <span class="swatch"><i style="--color:#f3eee4"></i>字 #f3eee4</span>
+          <span class="swatch"><i style="--color:#a6c2aa"></i>强调 #a6c2aa</span>
+        </div>
+        <p class="palette-note">深色对照版；更强对比、更“档案室”，但和现有首页的轻盈感反差最大。</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

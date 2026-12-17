@@ -66,7 +66,7 @@
         <p class="section-note">这里列出全部项目，不固定主次。每个项目都有一张独立页面，记录背景、动作、结果和下一步。</p>
       </div>
       <div class="work-list">
-        <a class="work-row" href="project-agent.html">
+        <a class="work-row" id="work-agent" href="project-agent.html">
           <span class="work-no" aria-hidden="true">01</span>
           <span class="work-body">
             <span class="work-topline">
@@ -79,7 +79,7 @@
           </span>
           <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="work-row" href="project-pool.html">
+        <a class="work-row" id="work-pool" href="project-pool.html">
           <span class="work-no" aria-hidden="true">02</span>
           <span class="work-body">
             <span class="work-topline">
@@ -92,7 +92,7 @@
           </span>
           <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="work-row" href="project-pose.html">
+        <a class="work-row" id="work-pose" href="project-pose.html">
           <span class="work-no" aria-hidden="true">03</span>
           <span class="work-body">
             <span class="work-topline">
@@ -105,7 +105,7 @@
           </span>
           <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="work-row" href="project-social.html">
+        <a class="work-row" id="work-social" href="project-social.html">
           <span class="work-no" aria-hidden="true">04</span>
           <span class="work-body">
             <span class="work-topline">
@@ -118,7 +118,7 @@
           </span>
           <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="work-row" href="project-comments.html">
+        <a class="work-row" id="work-comments" href="project-comments.html">
           <span class="work-no" aria-hidden="true">05</span>
           <span class="work-body">
             <span class="work-topline">
@@ -131,7 +131,7 @@
           </span>
           <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="work-row" href="project-folio.html">
+        <a class="work-row" id="work-folio" href="project-folio.html">
           <span class="work-no" aria-hidden="true">06</span>
           <span class="work-body">
             <span class="work-topline">
@@ -144,7 +144,7 @@
           </span>
           <span class="work-arrow" aria-hidden="true">→</span>
         </a>
-        <a class="work-row" href="project-report.html">
+        <a class="work-row" id="work-report" href="project-report.html">
           <span class="work-no" aria-hidden="true">07</span>
           <span class="work-body">
             <span class="work-topline">
@@ -157,6 +157,14 @@
           </span>
           <span class="work-arrow" aria-hidden="true">→</span>
         </a>
+      </div>
+      <div class="work-pager" id="workPager" hidden>
+        <p class="work-page-status" id="workPageStatus" aria-live="polite"></p>
+        <div class="work-pager-controls">
+          <button class="pager-button" id="workPrev" type="button">← 上一页</button>
+          <div class="page-numbers" id="workPageNumbers" aria-label="项目索引页码"></div>
+          <button class="pager-button" id="workNext" type="button">下一页 →</button>
+        </div>
       </div>
     </section>
 
@@ -248,6 +256,7 @@
   <footer class="site-footer">
     <p>辛佳莹 · 2026 · 最后更新 2026.12.17</p>
   </footer>
+  <script src="assets/js/work-index.js" defer></script>
 
 </body>
 </html>
